@@ -3,6 +3,14 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
+      "package_name": "com.attilagames.tabletop",
+      "sha256_cert_fingerprints": ["EF:EE:67:A9:59:9C:5B:13:7E:24:6A:48:E3:74:8D:53:5B:10:DD:C9:D8:A6:ED:DD:6F:32:48:0F:A5:6C:40:4B"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
       "package_name": "com.attilagames.tabletop.test",
       "sha256_cert_fingerprints": ["4B:50:90:91:6F:83:24:23:7A:B8:E9:EB:95:AA:32:20:BF:0C:15:D7:65:56:AB:FC:9A:A0:D8:F3:42:9C:C1:2B"]
     }
