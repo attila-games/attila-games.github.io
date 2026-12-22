@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.attilagames.tabletop.test",
+      "sha256_cert_fingerprints": ["4B:50:90:91:6F:83:24:23:7A:B8:E9:EB:95:AA:32:20:BF:0C:15:D7:65:56:AB:FC:9A:A0:D8:F3:42:9C:C1:2B"]
+    }
+  }
+]
