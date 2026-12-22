@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Fives Domino</title>
+<meta name="description" content="Play dominoes with your friends.">
+<meta property="og:title" content="All Fives Domino">
+<meta property="og:description" content="Play dominoes with your friends.">
+<meta property="og:image" content="https://attila-games.github.io/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --lit: #1c6b66; --edge: #07302f; --panel: #0d3b3a; --text: #fdf6e3; --muted: #a9cbc5; --accent: #f7bd3e; --accent-edge: #b97f12; --on-accent: #2b1d02; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+    padding: 32px 20px; background: radial-gradient(circle at 50% 35%, var(--lit), var(--edge) 85%) fixed; color: var(--text);
+    font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
+  main { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 18px; align-items: stretch; }
+  img { width: 112px; height: 112px; border-radius: 24px; align-self: center; }
+  h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+  p { margin: 0; }
+  .room { background: var(--panel); border-radius: 20px; padding: 18px; }
+  .code { font-size: 42px; font-weight: 800; letter-spacing: .16em; margin-right: -.16em; user-select: all; }
+  .muted, footer { color: var(--muted); font-size: 16px; }
+  a.button, button { display: block; width: 100%; border: 0; border-radius: 16px; padding: 15px; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+  .main { background: var(--accent); color: var(--on-accent); box-shadow: 0 5px 0 var(--accent-edge); }
+  .second { background: #17504e; color: var(--text); box-shadow: 0 5px 0 #0a3130; }
+  :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  footer a { color: inherit; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1 id="title">All Fives Domino</h1>
+  <div class="room" id="room" hidden>
+    <p class="muted" id="label"></p>
+    <p class="code" id="code"></p>
+  </div>
+  <button class="second" id="copy" hidden></button>
+  <a class="button main" id="store" href="https://play.google.com/store/apps/details?id=com.attilagames.tabletop"></a>
+  <p class="muted" id="help" hidden></p>
+</main>
+<footer><a href="privacy.html" id="privacy"></a></footer>
+<script>
+  // The same five languages as the game.
+  const TEXTS = {
+    en: { invited: "A friend is waiting for you!", label: "Room code", copy: "Copy the code", copied: "Copied", store: "Get the game on Google Play", help: "In the game, tap “Play with friends”, then “Paste the invitation”.", privacy: "Privacy policy" },
+    es: { invited: "¡Un amigo te está esperando!", label: "Código de la sala", copy: "Copiar el código", copied: "Copiado", store: "Descargar en Google Play", help: "En el juego, toca «Jugar con amigos» y luego «Pegar la invitación».", privacy: "Política de privacidad" },
+    pt: { invited: "Um amigo está esperando você!", label: "Código da sala", copy: "Copiar o código", copied: "Copiado", store: "Baixar no Google Play", help: "No jogo, toque em “Jogar com amigos” e depois em “Colar o convite”.", privacy: "Política de privacidade" },
+    tr: { invited: "Arkadaşın seni bekliyor!", label: "Oda kodu", copy: "Kodu kopyala", copied: "Kopyalandı", store: "Oyunu Google Play'den indir", help: "Oyunda önce “Arkadaşlarla oyna”ya, sonra “Daveti yapıştır”a dokun.", privacy: "Gizlilik politikası" },
+    ru: { invited: "Друг ждёт вас!", label: "Код комнаты", copy: "Скопировать код", copied: "Скопировано", store: "Скачать в Google Play", help: "В игре нажмите «Играть с друзьями», затем «Вставить приглашение».", privacy: "Политика конфиденциальности" },
+  };
+  const lang = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2)).find((l) => TEXTS[l]) || "en";
+  const text = TEXTS[lang];
+  const $ = (id) => document.getElementById(id);
+  document.documentElement.lang = lang;
+  $("store").textContent = text.store;
+  $("privacy").textContent = text.privacy;
+  const code = (new URLSearchParams(location.search).get("oda") || "").toUpperCase();
+  if (/^[A-HJKMNP-Z2-9]{6}$/.test(code)) {
+    $("title").textContent = text.invited;
+    $("label").textContent = text.label;
+    $("code").textContent = code;
+    $("copy").textContent = text.copy;
+    $("help").textContent = text.help;
+    for (const id of ["room", "copy", "help"]) $(id).hidden = false;
+    // Google Play hands this to the game after the installation.
+    $("store").href += "&referrer=" + encodeURIComponent("oda=" + code);
+    $("copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch (e) {
+        getSelection().selectAllChildren($("code"));
+        document.execCommand("copy");
+      }
+      $("copy").textContent = text.copied;
+    };
+  }
+</script>
+</body>
+</html>
