@@ -40,6 +40,7 @@
   </div>
   <button class="second" id="copy" hidden></button>
   <a class="button main" id="open" hidden></a>
+  <a class="button main" id="play" href="play/" hidden></a>
   <a class="button main" id="store" href="https://play.google.com/store/apps/details?id=com.attilagames.tabletop"></a>
   <p class="muted" id="help" hidden></p>
 </main>
@@ -47,11 +48,11 @@
 <script>
   // The same five languages as the game.
   const TEXTS = {
-    en: { open: "Open in the game", invited: "A friend is waiting for you!", label: "Room code", copy: "Copy the code", copied: "Copied", store: "Get the game on Google Play", help: "In the game, tap “Play with friends”, then “Paste the invitation”.", privacy: "Privacy policy" },
-    es: { open: "Abrir en el juego", invited: "¡Un amigo te está esperando!", label: "Código de la sala", copy: "Copiar el código", copied: "Copiado", store: "Descargar en Google Play", help: "En el juego, toca «Jugar con amigos» y luego «Pegar la invitación».", privacy: "Política de privacidad" },
-    pt: { open: "Abrir no jogo", invited: "Um amigo está esperando você!", label: "Código da sala", copy: "Copiar o código", copied: "Copiado", store: "Baixar no Google Play", help: "No jogo, toque em “Jogar com amigos” e depois em “Colar o convite”.", privacy: "Política de privacidade" },
-    tr: { open: "Oyunda aç", invited: "Arkadaşın seni bekliyor!", label: "Oda kodu", copy: "Kodu kopyala", copied: "Kopyalandı", store: "Oyunu Google Play'den indir", help: "Oyunda önce “Arkadaşlarla oyna”ya, sonra “Daveti yapıştır”a dokun.", privacy: "Gizlilik politikası" },
-    ru: { open: "Открыть в игре", invited: "Друг ждёт вас!", label: "Код комнаты", copy: "Скопировать код", copied: "Скопировано", store: "Скачать в Google Play", help: "В игре нажмите «Играть с друзьями», затем «Вставить приглашение».", privacy: "Политика конфиденциальности" },
+    en: { play: "Play in the browser", open: "Open in the game", invited: "A friend is waiting for you!", label: "Room code", copy: "Copy the code", copied: "Copied", store: "Get the game on Google Play", help: "In the game, tap “Play with friends”, then “Paste the invitation”.", privacy: "Privacy policy" },
+    es: { play: "Jugar en el navegador", open: "Abrir en el juego", invited: "¡Un amigo te está esperando!", label: "Código de la sala", copy: "Copiar el código", copied: "Copiado", store: "Descargar en Google Play", help: "En el juego, toca «Jugar con amigos» y luego «Pegar la invitación».", privacy: "Política de privacidad" },
+    pt: { play: "Jogar no navegador", open: "Abrir no jogo", invited: "Um amigo está esperando você!", label: "Código da sala", copy: "Copiar o código", copied: "Copiado", store: "Baixar no Google Play", help: "No jogo, toque em “Jogar com amigos” e depois em “Colar o convite”.", privacy: "Política de privacidade" },
+    tr: { play: "Tarayıcıda oyna", open: "Oyunda aç", invited: "Arkadaşın seni bekliyor!", label: "Oda kodu", copy: "Kodu kopyala", copied: "Kopyalandı", store: "Oyunu Google Play'den indir", help: "Oyunda önce “Arkadaşlarla oyna”ya, sonra “Daveti yapıştır”a dokun.", privacy: "Gizlilik politikası" },
+    ru: { play: "Играть в браузере", open: "Открыть в игре", invited: "Друг ждёт вас!", label: "Код комнаты", copy: "Скопировать код", copied: "Скопировано", store: "Скачать в Google Play", help: "В игре нажмите «Играть с друзьями», затем «Вставить приглашение».", privacy: "Политика конфиденциальности" },
   };
   const lang = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2)).find((l) => TEXTS[l]) || "en";
   const text = TEXTS[lang];
@@ -85,6 +86,14 @@
       }
       $("copy").textContent = text.copied;
     };
+  }
+  // iPhones and computers have no version from a store.
+  if (!/Android/.test(navigator.userAgent)) {
+    $("play").textContent = text.play;
+    if (!$("room").hidden) $("play").href += "?oda=" + code;
+    $("play").hidden = false;
+    $("store").className = "button second";
+    $("help").hidden = true;
   }
 </script>
 </body>
